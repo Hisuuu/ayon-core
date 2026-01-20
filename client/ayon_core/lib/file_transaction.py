@@ -1,13 +1,17 @@
 import concurrent.futures
 import os
 import logging
+import sys
 import errno
 from concurrent.futures import ThreadPoolExecutor, Future
 from typing import List, Optional
 
 from ayon_core.lib import create_hard_link
 
-from speedcopy import copyfile
+if sys.platform == "darwin":  # macOS
+    from shutil import copyfile
+else:
+    from speedcopy import copyfile
 
 
 class DuplicateDestinationError(ValueError):
